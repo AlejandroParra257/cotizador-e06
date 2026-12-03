@@ -3,9 +3,10 @@
 Número de control: 23100142
 Equipo: E06
 
-## Commit de la prueba que falla
+## Commits
 
-https://github.com/AlejandroParra257/cotizador-e06/commit/e514e23
+- Prueba que falla: https://github.com/AlejandroParra257/cotizador-e06/commit/e514e23
+- Corrección: https://github.com/AlejandroParra257/cotizador-e06/commit/3c1f547
 
 ## Qué pasa en `incrementar/2`
 
