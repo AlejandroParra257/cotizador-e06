@@ -5,7 +5,7 @@ Equipo: E06
 
 ## Commit de la prueba que falla
 
-https://github.com/AlejandroParra257/cotizador-e06/commit/336554f
+https://github.com/AlejandroParra257/cotizador-e06/commit/e514e23
 
 ## Qué pasa en `incrementar/2`
 
