@@ -1,4 +1,4 @@
-defmodule Cotizador.Contador do
+defmodule Cotizador.Contador23100142 do
   @moduledoc "Contador de práctica con una actualización perdida."
   def nuevo do
     tabla = :ets.new(__MODULE__, [:set, :public])
