@@ -4,9 +4,12 @@ defmodule Cotizador.Lote do
   def resumen(lote, reglas) do
     lote
     |> Enum.with_index()
-    |> Task.async_stream(fn {embarque, idx} ->
-      {idx, embarque, Cotizador.cotizar(embarque, reglas)}
-    end, ordered: false)
+    |> Task.async_stream(
+      fn {embarque, idx} ->
+        {idx, embarque, Cotizador.cotizar(embarque, reglas)}
+      end,
+      ordered: false
+    )
     |> Enum.reduce(
       {0, [], 0, %{comercio_mundial: 0, colombia: 0}, []},
       fn {:ok, {idx, embarque, resultado}}, {n, rechazados, total, por_puente, acc} ->
@@ -15,6 +18,7 @@ defmodule Cotizador.Lote do
             nuevo_total = total + cotizacion.total
             nuevo_por_puente = Map.update!(por_puente, embarque.puente, &(&1 + cotizacion.total))
             {n + 1, rechazados, nuevo_total, nuevo_por_puente, acc}
+
           {:error, motivo} ->
             {n, [{idx, embarque.id, motivo} | rechazados], total, por_puente, acc}
         end
