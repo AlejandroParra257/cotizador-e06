@@ -84,14 +84,17 @@ defmodule Cotizador do
     total = Enum.sum(Enum.map(cotizados, fn c -> c.total end))
 
     por_puente =
-      cotizados
-      |> Enum.group_by(fn c ->
-        lote
-        |> Enum.find(fn e -> e.id == c.id end)
-        |> Map.get(:puente)
-      end)
-      |> Enum.map(fn {puente, cs} -> {puente, Enum.sum(Enum.map(cs, fn c -> c.total end))} end)
-      |> Map.new()
+      Map.merge(
+        %{comercio_mundial: 0, colombia: 0},
+        cotizados
+        |> Enum.group_by(fn c ->
+          lote
+          |> Enum.find(fn e -> e.id == c.id end)
+          |> Map.get(:puente)
+        end)
+        |> Enum.map(fn {puente, cs} -> {puente, Enum.sum(Enum.map(cs, fn c -> c.total end))} end)
+        |> Map.new()
+      )
 
     %{
       cotizados: length(cotizados),
